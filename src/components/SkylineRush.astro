@@ -1,0 +1,67 @@
+---
+const gates = [[60,100], [140,20], [140,220], [220,100], [260,300],
+               [300,20], [340,140], [380,260], [460,60], [500,180]];
+---
+
+<section id="skyline-rush" aria-labelledby="rush-title" class="container mx-auto px-6 my-24">
+  <div class="rush">
+    <div class="intro">
+      <span class="font-mono text-xs uppercase tracking-[.22em] text-gold">Browser game / Three.js</span>
+      <h2 id="rush-title" class="font-architectural">Skyline <em>Rush</em></h2>
+      <p>Four cities. Three rivals. Ten checkpoints in any order. Skim the canals in Pearl Strait or climb above the terraces of Canopy Rise. Every race gives you a new route to figure out.</p>
+      <a href="/play/skyline-rush/" class="btn-pill">
+        Play Skyline Rush <span aria-hidden="true">↗</span>
+      </a>
+      <small>Keyboard, touch or controller · WebGL 2</small>
+    </div>
+    <svg viewBox="0 0 560 360" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="rush-block" width="40" height="40" patternUnits="userSpaceOnUse" x="20" y="20">
+          <rect x="4" y="4" width="32" height="32" rx="5" fill="#132a4a" stroke="#264365"/>
+          <path d="M9 19V9h10" fill="none" stroke="#396487"/>
+        </pattern>
+        <radialGradient id="rush-beacon">
+          <stop stop-color="#97fff0" stop-opacity=".65"/>
+          <stop offset="1" stop-color="#57ffde" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g transform="rotate(-12 280 180)">
+        <rect x="-100" y="-100" width="760" height="560" fill="url(#rush-block)"/>
+        {gates.map(([x,y]) => (
+          <g transform={`translate(${x} ${y})`}>
+            <circle r="31" fill="url(#rush-beacon)"/>
+            <circle r="10" fill="#174855" stroke="#57ffde" stroke-width="2"/>
+            <ellipse rx="4.5" ry="10" fill="none" stroke="#57ffde"/>
+            <path d="M-10 0H10" stroke="#57ffde"/>
+          </g>
+        ))}
+        <path d="M260 280V195" stroke="#fcca11" stroke-width="3" stroke-dasharray="3 7"/>
+        <path d="M260 160l14 36-14-7-14 7Z" fill="#fcca11" stroke="#fff1ad" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .rush {
+    background: #081629;
+    border: 1px solid #ffffff26;
+    border-radius: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+  }
+  .intro { padding: clamp(1.4rem, 4vw, 4rem); }
+  h2 { margin: 1rem 0; font-size: clamp(2rem, 5vw, 5rem); }
+  em { color: #57ffde; }
+  p { max-width: 40ch; color: #dceaff; opacity: 1; line-height: 1.5; }
+  small { display: block; margin-top: 1rem; color: #b9cbe0; }
+  svg { width: 100%; mask-image: linear-gradient(90deg, transparent, black 15%); }
+  a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+  @media (max-width: 760px) {
+    .rush { grid-template-columns: minmax(0,1fr); }
+    svg { grid-row: 1; max-height: 15rem; mask-image: linear-gradient(black 74%, transparent); }
+    .btn-pill { padding-inline: 1.1rem; }
+  }
+</style>
